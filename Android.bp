@@ -1,0 +1,60 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app_import {
+    name: "GCam",
+    apk: "AGC8.4.300_V9.6_scan3d.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    overrides: [
+        "Aperture",
+        "Camera2",
+    ],
+    required: [
+        "preinstalled-packages-com.samsung.android.scan3d",
+        "default-permissions-com.samsung.android.scan3d",
+        "gcam_default_config",
+        "gcam_custom_lib",
+    ],
+}
+
+prebuilt_etc {
+    name: "preinstalled-packages-com.samsung.android.scan3d",
+    product_specific: true,
+    sub_dir: "sysconfig",
+    src: "preinstalled-packages-com.samsung.android.scan3d.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions-com.samsung.android.scan3d",
+    product_specific: true,
+    sub_dir: "default-permissions",
+    src: "default-permissions-com.samsung.android.scan3d.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "gcam_default_config",
+    product_specific: true,
+    sub_dir: "gcam",
+    src: "JCBv3_S21_EXY_EGOISTv44betaAGC8.4v9.6.agc",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "gcam_custom_lib",
+    product_specific: true,
+    sub_dir: "gcam",
+    src: "shgv1.2k16.so",
+    filename_from_src: true,
+}
