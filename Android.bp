@@ -9,8 +9,7 @@ package {
 android_app_import {
     name: "GCam",
     apk: "AGC8.4.300_V9.6_scan3d.apk",
-    presigned: true,
-    preprocessed: true,
+    default_dev_cert: true,
     dex_preopt: {
         enabled: false,
     },
