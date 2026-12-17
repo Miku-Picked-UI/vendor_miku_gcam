@@ -1,0 +1,13 @@
+--- a/pkr.smali
++++ b/pkr.smali
+@@ -2728,3 +2728,7 @@
+-    invoke-interface {p2}, Llzv;->e()Ljava/lang/String;
+-
+-    move-result-object v0
++    sget-object v0, Landroid/hardware/camera2/CaptureResult;->LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID:Landroid/hardware/camera2/CaptureResult$Key;
++
++    invoke-interface {p2, v0}, Llzv;->d(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ljava/lang/String;
