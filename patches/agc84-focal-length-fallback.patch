@@ -1,0 +1,55 @@
+--- a/gsn.smali
++++ b/gsn.smali
+@@ -1085,27 +1085,31 @@
+     return-object p1
+
+     :cond_1d4
+-    new-instance p1, Ljava/lang/IllegalStateException;
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const/16 v1, 0x2e
+-
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
+-
+-    const-string v1, "focal length needed = "
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+-
+-    throw p1
++    # The requested field of view is wider than the shortest lens can capture.
++    # Use its full sensor crop instead of throwing or requesting pixels outside it.
++    iget v5, p0, Lgsn;->c:F
++
++    iget v2, p0, Lgsn;->e:I
++
++    shl-int/lit8 v2, v2, 0x1
++
++    iget v3, p0, Lgsn;->f:I
++
++    shl-int/lit8 v3, v3, 0x1
++
++    const/4 v4, 0x0
++
++    new-instance v1, Landroid/graphics/Rect;
++
++    invoke-direct {v1, v4, v4, v2, v3}, Landroid/graphics/Rect;-><init>(IIII)V
++
++    new-instance p1, Lgsm;
++
++    iget-object v0, p0, Lgsn;->i:Landroid/graphics/Rect;
++
++    invoke-direct {p1, v1, v0, v5}, Lgsm;-><init>(Landroid/graphics/Rect;Landroid/graphics/Rect;F)V
++
++    return-object p1
+ .end method
+
+ .method public final declared-synchronized f(Llwd;)V
