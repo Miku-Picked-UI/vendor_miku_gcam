@@ -1,0 +1,26 @@
+--- a/pkr.smali
++++ b/pkr.smali
+@@ -6092,9 +6092,22 @@
+ 
+     sget-object v0, Lpkr;->c:Ljava/lang/String;
+ 
+-    const-string v5, "aeCrop exceeds preCorrectionActiveArraySize."
++    const-string v5, "AE crop exceeds the active array; using the full RAW frame."
+ 
+     invoke-static {v0, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    # The native crop uses buffer-relative coordinates.
++    invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
++
++    move-result v5
++
++    invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
++
++    move-result v6
++
++    const/4 v7, 0x0
++
++    invoke-virtual {v3, v7, v7, v5, v6}, Landroid/graphics/Rect;->set(IIII)V
+ 
+     goto :goto_d5
+ 
